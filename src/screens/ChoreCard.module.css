@@ -4,7 +4,11 @@
   align-items: center;
   gap: calc(var(--px) * 2);
   padding: calc(var(--px) * 4) calc(var(--px) * 3);
-  background: var(--panel);
+  background: radial-gradient(ellipse at 50% 0%, #593993, transparent 68%),
+    linear-gradient(#20154433, var(--panel) 110px),
+    url('../assets/decor/star-tile.png') top center / 256px 256px no-repeat, var(--panel);
+  border: 3px solid #533386;
+  border-radius: 6px;
   box-shadow:
     calc(var(--px) * -1) 0 0 0 var(--teal-dim),
     calc(var(--px) * 1) 0 0 0 var(--teal-dim),
@@ -12,7 +16,9 @@
     0 calc(var(--px) * 1) 0 0 var(--teal-dim);
   margin: calc(var(--px) * 2);
   text-align: center;
-  width: 100%;
+  align-self: stretch;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .todo {
@@ -42,6 +48,7 @@
 }
 
 .icon {
+  filter: drop-shadow(0 5px #150b3c80);
   width: 96px;
   height: 96px;
 }
@@ -54,6 +61,7 @@
 }
 
 .desc {
+  flex: 1;
   font-size: 0.6rem;
   color: var(--muted);
   line-height: 1.7;

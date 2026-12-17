@@ -18,7 +18,7 @@ export function LeaderboardScreen() {
   return (
     <div className={styles.screen}>
       <ScreenHeader onBack={() => dispatch({ type: 'NAVIGATE', screen: backScreen })} />
-      <h1 className={styles.heading}>🏆 Galactic Leaderboard</h1>
+      <h1 className={styles.heading}><img src={decor.crown} alt="" /> Galactic Leaderboard</h1>
       <p className={styles.week}>This week: {weekRangeLabel(weekKey)}</p>
 
       {rows.length === 0 ? (

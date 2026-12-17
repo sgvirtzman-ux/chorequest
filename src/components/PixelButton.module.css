@@ -9,7 +9,10 @@
   gap: calc(var(--px) * 2);
   min-height: 48px;
   padding: calc(var(--px) * 3) calc(var(--px) * 5);
-  background: var(--face);
+  background: linear-gradient(#ffffff38 0 48%, transparent 48%), var(--face);
+  border-top: 3px solid #ffffff73;
+  border-bottom: 4px solid #1b063e40;
+  border-radius: 4px;
   color: var(--bg-deep);
   text-transform: uppercase;
   font-size: 0.8rem;
@@ -52,7 +55,7 @@
 }
 
 .gold {
-  --edge: #c98f1b;
+  --edge: #ab5229;
   --face: var(--gold);
   --glow: rgba(255, 210, 74, 0.35);
 }
@@ -66,7 +69,8 @@
 /* dark button with colored text, for quiet actions */
 .ghost {
   --edge: var(--teal-dim);
-  --face: var(--panel);
+  --face: #352264;
+  background: var(--face);
   --glow: rgba(62, 232, 216, 0.2);
   color: var(--teal);
 }

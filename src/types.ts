@@ -9,6 +9,7 @@ export type WeekKey = string
 export interface Player {
   id: ID
   name: string
+  /** Zero means the parent has not entered an age. */
   age: number
   gender: string
   avatarId: string

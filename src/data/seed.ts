@@ -1,9 +1,11 @@
 import { CURRENT_VERSION, type PersistedState } from '../types'
 
-/**
- * Instantly-playable sample family. Everything here is editable (or wipeable)
- * in the admin area — it exists so the game works on first launch.
- */
+/** New households start with the catalog and no player accounts. */
+export function freshState(): PersistedState {
+  return { ...seedState(), players: [], assignments: [] }
+}
+
+/** Sample family for the explicit reset option and tests. */
 export function seedState(): PersistedState {
   return {
     version: CURRENT_VERSION,

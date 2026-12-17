@@ -1,18 +1,26 @@
-.field {
+.field, .bright {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(ellipse 90% 60% at 70% 10%, rgba(122, 43, 181, 0.22), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 15% 85%, rgba(26, 143, 138, 0.18), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 85% 75%, rgba(194, 47, 160, 0.14), transparent 60%),
-    var(--bg);
+  background: linear-gradient(#10093385, #140b36bf), url('../assets/sky.png') center / cover;
   overflow: hidden;
+}
+
+.bright {
+  background-image: url('../assets/sky.png');
+  background-size: cover;
+}
+
+@media (max-aspect-ratio: 1) {
+  .bright {
+    background-size: auto 100%;
+    background-position: 23% center;
+  }
 }
 
 .layer {
   position: absolute;
-  inset: -256px;
+  inset: -384px;
   background-repeat: repeat;
   image-rendering: pixelated;
 }
@@ -20,10 +28,11 @@
 .far {
   background-size: 256px 256px;
   animation: drift-far 240s linear infinite;
-  opacity: 0.7;
+  opacity: 0.22;
 }
 
 .near {
+  opacity: 0.25;
   background-size: 384px 384px;
   animation:
     drift-near 150s linear infinite,
@@ -44,9 +53,9 @@
 
 @keyframes twinkle {
   from {
-    opacity: 0.95;
+    opacity: 0.32;
   }
   to {
-    opacity: 0.55;
+    opacity: 0.15;
   }
 }

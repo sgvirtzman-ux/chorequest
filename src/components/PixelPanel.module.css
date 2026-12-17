@@ -1,7 +1,9 @@
 .panel {
   --edge: var(--teal-deep);
   position: relative;
-  background: var(--panel);
+  background: linear-gradient(#322060, var(--panel) 220px);
+  border: 3px solid #563b91;
+  border-radius: 6px;
   padding: calc(var(--px) * 4);
   box-shadow:
     calc(var(--px) * -1) 0 0 0 var(--edge),

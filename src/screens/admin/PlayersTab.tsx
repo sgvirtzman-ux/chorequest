@@ -67,7 +67,7 @@ export function PlayersTab() {
               <div className={styles.rowMain}>
                 <span className={styles.rowTitle}>{p.name}</span>
                 <span className={styles.rowSub}>
-                  age {p.age}
+                  {p.age ? 'age ' + p.age : 'age unset'}
                   {p.gender ? ` · ${p.gender}` : ''} · {p.lifetimePoints} lifetime pts
                 </span>
               </div>
@@ -76,7 +76,7 @@ export function PlayersTab() {
                 <PixelButton variant="teal" size="small" onClick={() => openEdit(p)}>
                   Edit
                 </PixelButton>
-                <PixelButton variant="danger" size="small" onClick={() => setDeleting(p)}>
+                <PixelButton variant="danger" size="small" aria-label={`Delete ${p.name}`} onClick={() => setDeleting(p)}>
                   Delete
                 </PixelButton>
               </div>
@@ -110,7 +110,8 @@ export function PlayersTab() {
             <NumberStepper
               label="age"
               value={form.age}
-              min={1}
+              min={0}
+              zeroLabel="—"
               max={99}
               onChange={(age) => setForm({ ...form, age })}
             />
@@ -128,7 +129,7 @@ export function PlayersTab() {
             />
           </div>
           <div className={styles.field}>
-            <span className={styles.label}>Avatar</span>
+            <span className={styles.label}>Avatar · {form.avatarId.replaceAll('-', ' ')}</span>
             <IconPicker
               icons={avatars}
               value={form.avatarId}
@@ -156,7 +157,8 @@ export function PlayersTab() {
               points and prize redemptions? This cannot be undone.
             </>
           }
-          confirmLabel="Delete"
+          confirmLabel="Delete player"
+          cancelLabel="Cancel"
           onConfirm={() => {
             dispatch({ type: 'DELETE_PLAYER', id: deleting.id })
             setDeleting(null)

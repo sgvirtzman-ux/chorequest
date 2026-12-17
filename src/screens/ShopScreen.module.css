@@ -9,6 +9,12 @@
   gap: calc(var(--px) * 3);
 }
 
+.heading img {
+  display: inline-block;
+  width: 2em;
+  vertical-align: middle;
+}
+
 .heading {
   color: var(--pink);
   font-size: clamp(0.85rem, 3.4vw, 1.1rem);

@@ -1,5 +1,15 @@
 import { expect, test, type Page } from '@playwright/test'
 
+import { seedState } from '../src/data/seed'
+import { STATE_KEY } from '../src/storage/localStorageAdapter'
+
+async function openSampleFamily(page: Page) {
+  await page.addInitScript(({ key, data }) => {
+    if (!localStorage.getItem(key)) localStorage.setItem(key, data)
+  }, { key: STATE_KEY, data: JSON.stringify(seedState()) })
+  await page.goto('/')
+}
+
 /**
  * End-to-end smoke: the full family flow against the seeded sample data.
  * Each test gets a fresh browser context, so localStorage starts clean.
@@ -19,7 +29,7 @@ async function selectPlayer(page: Page, name: string) {
 test('full flow: claim → approve → points → redeem → leaderboard → export', async ({
   page,
 }) => {
-  await page.goto('/')
+  await openSampleFamily(page)
 
   // title screen
   await expect(page.getByAltText('ChoreQuest')).toBeVisible()
@@ -80,7 +90,7 @@ test('full flow: claim → approve → points → redeem → leaderboard → exp
 })
 
 test('wrong PIN does not unlock the parent zone', async ({ page }) => {
-  await page.goto('/')
+  await openSampleFamily(page)
   await page.getByRole('button', { name: /parents/i }).click()
   await enterPin(page, '9999')
   await expect(page.getByRole('button', { name: 'Approvals' })).not.toBeVisible()
@@ -89,7 +99,7 @@ test('wrong PIN does not unlock the parent zone', async ({ page }) => {
 })
 
 test('state survives a reload', async ({ page }) => {
-  await page.goto('/')
+  await openSampleFamily(page)
   await selectPlayer(page, 'Zane')
   await page.getByRole('button', { name: /Take Out the Trash/i }).click()
   await page.getByRole('button', { name: /I did it/i }).click()
@@ -101,6 +111,66 @@ test('state survives a reload', async ({ page }) => {
   await expect(page.getByText(/awaiting approval/i)).toBeVisible()
 })
 
+test('a parent can choose a new sprite and it persists on the hero screen', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 })
+  await openSampleFamily(page)
+  await page.getByRole('button', { name: /parents/i }).click()
+  await enterPin(page)
+  await page.getByRole('button', { name: 'Players' }).click()
+  await page.getByRole('button', { name: 'Edit' }).first().click()
+  const picker = page.getByRole('radiogroup', { name: 'avatar' })
+  await expect(picker.getByRole('radio')).toHaveCount(12)
+  const dragon = picker.getByRole('radio', { name: 'mint-dragon' })
+  await dragon.click()
+  await expect(dragon).toBeChecked()
+  const sprite = await dragon.locator('img').getAttribute('src')
+  await page.getByRole('button', { name: /save hero/i }).click()
+  await page.reload()
+  await page.getByRole('button', { name: /press start/i }).click()
+  const hero = page.getByRole('button', { name: /Nova/i }).locator('img').first()
+  await expect(hero).toHaveAttribute('src', sprite!)
+  await expect(hero).not.toHaveJSProperty('naturalWidth', 0)
+})
+
+test('create and select a hero, then remove it in the Parent Zone', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 })
+  await page.goto('/')
+  const button = (name: RegExp) => page.getByRole('button', { name })
+  await button(/press start/i).click()
+  await expect(page.getByText(/create your first hero/i)).toBeVisible()
+  await button(/new player/i).click()
+  await page.keyboard.press('Escape')
+  await button(/new player/i).click()
+  const name = page.getByLabel('Your name')
+  await name.fill('   ')
+  await expect(button(/create hero/i)).toBeDisabled()
+  await name.fill('  Cosmo  ')
+  await expect(page.getByRole('radio')).toHaveCount(12)
+  const fox = page.getByRole('radio', { name: 'fox-rogue' })
+  await fox.click()
+  const sprite = await fox.locator('img').getAttribute('src')
+  await page.screenshot({ path: 'e2e/screenshots/create-phone.png' })
+  await button(/create hero/i).click()
+  await expect(page.getByRole('dialog', { name: /choose your hero/i })).toBeVisible()
+  await expect(button(/Cosmo/).locator('img').first()).toHaveAttribute('src', sprite!)
+  await expect(button(/new player/i)).toBeVisible()
+  await page.reload()
+  await selectPlayer(page, 'Cosmo')
+  await expect(page.getByText(/no quests assigned/i)).toBeVisible()
+  await button(/switch/i).click()
+  await button(/parents/i).click()
+  await enterPin(page)
+  await button(/^players$/i).click()
+  await button(/delete Cosmo/i).click()
+  await button(/cancel/i).click()
+  await button(/delete Cosmo/i).click()
+  await button(/^delete player$/i).click()
+  await expect(page.getByText(/no players yet/i)).toBeVisible()
+  await page.reload()
+  await button(/press start/i).click()
+  await expect(page.getByText(/create your first hero/i)).toBeVisible()
+})
+
 const VIEWPORTS = [
   { name: 'phone', width: 375, height: 667 },
   { name: 'tablet', width: 768, height: 1024 },
@@ -110,7 +180,7 @@ const VIEWPORTS = [
 test('responsive screenshots of every screen', async ({ page }) => {
   for (const vp of VIEWPORTS) {
     await page.setViewportSize({ width: vp.width, height: vp.height })
-    await page.goto('/')
+    await openSampleFamily(page)
     await page.waitForTimeout(250)
     await page.screenshot({ path: `e2e/screenshots/title-${vp.name}.png` })
 

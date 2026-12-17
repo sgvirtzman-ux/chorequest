@@ -1,14 +1,12 @@
 /**
  * ChoreQuest pixel-art generator.
  *
- * Renders every sprite module (character grids) to PNGs with nearest-neighbor
- * scaling and writes them into src/assets/** (committed) — the app build never
- * runs this. Also writes public/favicon.png and a contact-sheet.png at the
- * repo root (gitignored) for quick visual review.
+ * Keep committed PNGs as the source of truth. Use legacy grids only for
+ * missing files. Refresh the favicon and preview from the actual sprites.
  *
  * Usage: npm run gen:art
  */
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
@@ -62,43 +60,44 @@ function renderPng(rows, scale) {
 
 let count = 0
 for (const [name, { dir, rows, scale = DEFAULT_SCALE }] of Object.entries(collections)) {
-  validate(name, rows)
   const outDir = join(ASSETS, dir)
+  if (existsSync(join(outDir, name + '.png'))) continue
+  validate(name, rows)
   if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true })
   writeFileSync(join(outDir, `${name}.png`), PNG.sync.write(renderPng(rows, scale)))
   count++
 }
 
-// favicon: the unicorn mascot at 64x64 (HD grid is already 64px at 1x)
-const unicornRows = avatars.unicorn.rows
-writeFileSync(join(ROOT, 'public', 'favicon.png'), PNG.sync.write(renderPng(unicornRows, 1)))
-
-// contact sheet for eyeballing (gitignored): all sprites side by side at 3x
-{
-  const entries = Object.entries(collections)
-  const cell = 140
-  const cols = 6
-  const rowsCount = Math.ceil(entries.length / cols)
-  const sheet = new PNG({ width: cols * cell, height: rowsCount * cell })
-  sheet.data.fill(30) // dark gray backdrop
-  for (let i = 3; i < sheet.data.length; i += 4) sheet.data[i] = 255
-  entries.forEach(([, { rows }], idx) => {
-    const gw = rows[0].length
-    const gh = rows.length
-    const scale = Math.max(1, Math.floor(Math.min(128 / gw, 128 / gh)))
-    const img = renderPng(rows, scale)
-    const ox = (idx % cols) * cell + Math.floor((cell - gw * scale) / 2)
-    const oy = Math.floor(idx / cols) * cell + Math.floor((cell - gh * scale) / 2)
-    for (let j = 0; j < img.height; j++) {
-      for (let i = 0; i < img.width; i++) {
-        const src = (j * img.width + i) * 4
-        if (img.data[src + 3] === 0) continue
-        const dst = ((oy + j) * sheet.width + (ox + i)) * 4
-        sheet.data.set(img.data.subarray(src, src + 4), dst)
-      }
+function thumbnail(path) {
+  const image = PNG.sync.read(readFileSync(path))
+  const tile = new PNG({ width: 64, height: 64 })
+  const scale = Math.max(image.width, image.height) / 64
+  for (let y = 0; y < 64; y++) {
+    for (let x = 0; x < 64; x++) {
+      const u = Math.floor((x - 31.5) * scale + image.width / 2)
+      const v = Math.floor((y - 31.5) * scale + image.height / 2)
+      if (u < 0 || u >= image.width || v < 0 || v >= image.height) continue
+      const src = (v * image.width + u) * 4
+      image.data.copy(tile.data, (y * 64 + x) * 4, src, src + 4)
     }
-  })
-  writeFileSync(join(ROOT, 'contact-sheet.png'), PNG.sync.write(sheet))
+  }
+  return tile
 }
 
-console.log(`Generated ${count} sprites + favicon + contact-sheet.png`)
+const mascot = thumbnail(join(ASSETS, 'avatars', 'unicorn.png'))
+writeFileSync(join(ROOT, 'public', 'favicon.png'), PNG.sync.write(mascot))
+
+const sprites = ['avatars', 'icons/chores', 'icons/prizes', 'decor'].flatMap(dir =>
+  readdirSync(join(ASSETS, dir)).filter(file => file.endsWith('.png'))
+    .map(file => join(ASSETS, dir, file)),
+)
+const cols = 6
+const cell = 80
+const sheet = new PNG({ width: cols * cell, height: Math.ceil(sprites.length / cols) * cell })
+sprites.forEach((path, index) => {
+  const x = (index % cols) * cell + 8
+  const y = Math.floor(index / cols) * cell + 8
+  PNG.bitblt(thumbnail(path), sheet, 0, 0, 64, 64, x, y)
+})
+writeFileSync(join(ROOT, 'contact-sheet.png'), PNG.sync.write(sheet))
+console.log('Restored', count, 'missing sprites and refreshed favicon and contact-sheet.png')

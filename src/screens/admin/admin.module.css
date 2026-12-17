@@ -26,7 +26,8 @@
   font-size: 0.65rem;
   text-transform: uppercase;
   color: var(--muted);
-  background: var(--panel);
+  background: linear-gradient(110deg, #352464, var(--panel));
+  border-radius: 4px;
   box-shadow:
     calc(var(--px) * -1) 0 0 0 var(--panel-2),
     calc(var(--px) * 1) 0 0 0 var(--panel-2),
@@ -66,7 +67,8 @@
   align-items: center;
   gap: calc(var(--px) * 3);
   padding: calc(var(--px) * 3);
-  background: var(--panel);
+  background: linear-gradient(110deg, #352464, var(--panel));
+  border-radius: 4px;
   box-shadow:
     calc(var(--px) * -1) 0 0 0 var(--panel-2),
     calc(var(--px) * 1) 0 0 0 var(--panel-2),
