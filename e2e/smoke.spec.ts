@@ -45,7 +45,7 @@ test('full flow: claim → approve → points → redeem → leaderboard → exp
   await expect(page.getByText(/awaiting approval/i)).toBeVisible()
 
   // parent approves it in the admin area
-  await page.getByRole('button', { name: /switch/i }).click()
+  await page.getByRole('button', { name: /main menu/i }).click()
   await page.getByRole('button', { name: /parents/i }).click()
   await enterPin(page)
   await expect(page.getByText('Nova · Scrub the Bathroom')).toBeVisible()
@@ -79,7 +79,7 @@ test('full flow: claim → approve → points → redeem → leaderboard → exp
 
   // settings: export produces a backup download
   await page.getByRole('button', { name: /back/i }).click() // -> dashboard
-  await page.getByRole('button', { name: /switch/i }).click() // -> title
+  await page.getByRole('button', { name: /main menu/i }).click() // -> title
   await page.getByRole('button', { name: /parents/i }).click()
   await enterPin(page)
   await page.getByRole('button', { name: 'Settings', exact: true }).click()
@@ -157,7 +157,7 @@ test('create and select a hero, then remove it in the Parent Zone', async ({ pag
   await page.reload()
   await selectPlayer(page, 'Cosmo')
   await expect(page.getByText(/no quests assigned/i)).toBeVisible()
-  await button(/switch/i).click()
+  await button(/main menu/i).click()
   await button(/parents/i).click()
   await enterPin(page)
   await button(/^players$/i).click()
