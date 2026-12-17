@@ -15,7 +15,7 @@ npm run build      # production build into dist/ (plain static site)
 npm run preview    # serve the production build locally
 ```
 
-The game ships with a sample family (Nova, Zane and Luna), six chores and eight prizes so it is instantly playable. Replace them with your own family in the Parent Zone.
+New households start with six chores, eight prizes and no players. Choose **Press Start → New player** to enter a name and choose an avatar. Select the new hero to play. Parents can assign chores under **Parents → Assignments** and remove accounts under **Parents → Players → Delete**. Existing saves keep their players.
 
 > **Default parent PIN: `1234`** — change it in Settings after first launch.
 
@@ -50,7 +50,7 @@ Every sprite is generated from small palette-indexed character grids:
 npm run gen:art
 ```
 
-renders `scripts/sprites/*.mjs` (32×32 grids drawn with a tiny deterministic kit) into committed 128×128 PNGs under `src/assets/`, plus the logo, favicon and a `contact-sheet.png` preview at the repo root. To add a new chore/prize icon or avatar: add a draw function to the matching sprite module, run `gen:art`, done — the icon pickers find new PNGs automatically by filename.
+restores missing legacy sprites and refreshes the favicon and contact sheet. The committed PNGs are the source artwork. Add transparent square PNGs to `src/assets/avatars`, `src/assets/icons/chores` or `src/assets/icons/prizes` to extend the pickers. Keep existing filenames stable because saved games reference them.
 
 ## Tests
 

@@ -10,7 +10,7 @@ import {
 } from 'react'
 import type { Action, AppState } from '../types'
 import { sfx } from '../audio/chiptune'
-import { seedState } from '../data/seed'
+import { freshState } from '../data/seed'
 import { localStorageAdapter, stashCorruptState } from '../storage/localStorageAdapter'
 import { parsePersistedState } from '../storage/migrations'
 import { initialUiState, reducer } from './reducer'
@@ -20,7 +20,7 @@ const DispatchContext = createContext<Dispatch<Action> | null>(null)
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, null, () => ({
-    data: seedState(),
+    data: freshState(),
     ui: initialUiState,
   }))
   const [ready, setReady] = useState(false)

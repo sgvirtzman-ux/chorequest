@@ -14,17 +14,16 @@ export function TitleScreen() {
 
   return (
     <div className={styles.screen}>
-      <img className={styles.planet} src={decor.planet} alt="" aria-hidden="true" />
-      <img className={styles.rainbowLeft} src={decor.rainbow} alt="" aria-hidden="true" />
-      <img className={styles.starTL} src={decor['star-small']} alt="" aria-hidden="true" />
-
       <img className={styles.logo} src={decor.logo} alt="ChoreQuest" />
       <p className={styles.subtitle}>A cosmic chore adventure</p>
 
-      <div className={styles.heroes} aria-hidden="true">
-        <img src={avatars['unicorn']} alt="" />
-        <img src={avatars['space-elf']} alt="" />
-        <img src={avatars['space-hero']} alt="" />
+      <div className={styles.stage} aria-hidden="true">
+        <div className={styles.party}>
+          <img src={avatars['astro-cat']} alt="" />
+          <img src={avatars.unicorn} alt="" />
+          <img src={avatars['mint-dragon']} alt="" />
+        </div>
+        <img className={styles.island} src={decor.island} alt="" />
       </div>
 
       <PixelButton
@@ -33,7 +32,7 @@ export function TitleScreen() {
         className={styles.start}
         onClick={() => setSelectOpen(true)}
       >
-        ★ Press Start ★
+        <span aria-hidden="true">▶</span> Press Start
       </PixelButton>
 
       <PixelButton
@@ -42,7 +41,7 @@ export function TitleScreen() {
         className={styles.parents}
         onClick={() => dispatch({ type: 'NAVIGATE', screen: 'admin' })}
       >
-        ⚙ Parents
+        <span aria-hidden="true">⚙</span> Parents
         {pending > 0 ? <span className={styles.pendingBadge}>{pending}</span> : null}
       </PixelButton>
 

@@ -9,6 +9,12 @@
   gap: calc(var(--px) * 3);
 }
 
+.heading img {
+  display: inline-block;
+  width: 2em;
+  vertical-align: middle;
+}
+
 .heading {
   color: var(--teal);
   font-size: clamp(0.85rem, 3.4vw, 1.1rem);
@@ -38,7 +44,8 @@
   align-items: center;
   gap: calc(var(--px) * 3);
   padding: calc(var(--px) * 3);
-  background: var(--panel);
+  background: linear-gradient(105deg, #402875, var(--panel));
+  border-radius: 5px;
   box-shadow:
     calc(var(--px) * -1) 0 0 0 var(--teal-dim),
     calc(var(--px) * 1) 0 0 0 var(--teal-dim),
@@ -48,6 +55,7 @@
 }
 
 .first {
+  background: linear-gradient(105deg, #72406a, var(--panel));
   box-shadow:
     calc(var(--px) * -1) 0 0 0 var(--gold),
     calc(var(--px) * 1) 0 0 0 var(--gold),

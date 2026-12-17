@@ -11,7 +11,10 @@
   align-items: center;
   gap: calc(var(--px) * 3);
   padding: calc(var(--px) * 4) calc(var(--px) * 2);
-  background: var(--panel-2);
+  background: radial-gradient(circle at 50% 30%, #7651bb, #38236a 52%, #181435);
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+  min-width: 0;
   box-shadow:
     calc(var(--px) * -1) 0 0 0 var(--teal-dim),
     calc(var(--px) * 1) 0 0 0 var(--teal-dim),
@@ -30,7 +33,30 @@
     0 calc(var(--px) * 1) 0 0 var(--pink);
 }
 
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--teal);
+  text-transform: uppercase;
+}
+
+.form input {
+  font-size: 1rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
 .empty {
+  display: grid;
+  gap: 16px;
   color: var(--muted);
   font-size: 0.75rem;
   line-height: 1.8;

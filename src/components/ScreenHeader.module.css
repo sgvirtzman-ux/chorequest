@@ -4,7 +4,12 @@
   justify-content: space-between;
   gap: calc(var(--px) * 3);
   flex-wrap: wrap;
-  padding: calc(var(--px) * 2) 0;
+  padding: 6px 12px;
+  background: linear-gradient(120deg, #382264, #191343);
+  border: 3px solid #8b6bdb;
+  border-radius: 8px;
+  box-shadow: 0 5px #110832;
+  margin-bottom: 10px;
 }
 
 .left {

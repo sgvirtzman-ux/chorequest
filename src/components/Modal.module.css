@@ -1,7 +1,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(5, 0, 14, 0.82);
+  background: rgba(15, 5, 53, 0.68);
   display: grid;
   place-items: center;
   padding: calc(var(--px) * 4);
@@ -10,7 +10,8 @@
 }
 
 .dialog {
-  width: min(92vw, 520px);
+  width: min(92vw, 580px);
+  max-width: calc(100vw - 12 * var(--px));
   max-height: calc(100dvh - var(--px) * 16);
   overflow-y: auto;
   animation: pop 0.16s steps(3);

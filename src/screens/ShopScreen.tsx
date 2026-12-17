@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Player, Prize } from '../types'
+import { prizeIcons } from '../assets'
 import { sfx } from '../audio/chiptune'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { PixelPanel } from '../components/PixelPanel'
@@ -27,7 +28,7 @@ export function ShopScreen({ player }: { player: Player }) {
         onBack={() => dispatch({ type: 'NAVIGATE', screen: 'dashboard' })}
       />
 
-      <h1 className={styles.heading}>✦ Cosmic Prize Shop ✦</h1>
+      <h1 className={styles.heading}><img src={prizeIcons['space-toy']} alt="" /> Cosmic Prize Shop</h1>
       <p className={styles.subtext}>
         Save your points or cash them in — glowing prizes are within reach!
       </p>

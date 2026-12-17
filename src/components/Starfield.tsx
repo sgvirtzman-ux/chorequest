@@ -1,10 +1,9 @@
 import { decor } from '../assets'
 import styles from './Starfield.module.css'
 
-/** Fixed cosmic backdrop: nebula glows + two parallax star layers. */
-export function Starfield() {
+export function Starfield({ bright }: { bright: boolean }) {
   return (
-    <div className={styles.field} aria-hidden="true">
+    <div className={bright ? styles.bright : styles.field} aria-hidden="true">
       <div
         className={`${styles.layer} ${styles.far}`}
         style={{ backgroundImage: `url(${decor['star-tile']})` }}

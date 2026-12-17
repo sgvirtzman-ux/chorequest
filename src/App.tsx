@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react'
 import { Starfield } from './components/Starfield'
 import { AppStateProvider, useAppState } from './state/AppStateContext'
 import { TitleScreen } from './screens/TitleScreen'
@@ -8,6 +9,9 @@ import { AdminScreen } from './screens/admin/AdminScreen'
 
 function Screens() {
   const { ui, data } = useAppState()
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0)
+  }, [ui.screen])
   const activePlayer = data.players.find((p) => p.id === ui.activePlayerId) ?? null
 
   switch (ui.screen) {
@@ -24,10 +28,15 @@ function Screens() {
   }
 }
 
+function Backdrop() {
+  const { ui } = useAppState()
+  return <Starfield bright={ui.screen === 'title'} />
+}
+
 export default function App() {
   return (
     <AppStateProvider>
-      <Starfield />
+      <Backdrop />
       <Screens />
     </AppStateProvider>
   )

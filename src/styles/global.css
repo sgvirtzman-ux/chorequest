@@ -26,18 +26,18 @@
 :root {
   /* cosmic palette */
   --bg: #0a0118;
-  --bg-deep: #05000e;
-  --panel: #170b33;
-  --panel-2: #221249;
-  --pink: #ff5fd2;
+  --bg-deep: #10092c;
+  --panel: #201544;
+  --panel-2: #392467;
+  --pink: #ff8edb;
   --pink-deep: #c22fa0;
-  --pink-dim: #7a2a68;
-  --teal: #3ee8d8;
-  --teal-deep: #1a8f8a;
-  --teal-dim: #14524e;
+  --pink-dim: #935fc6;
+  --teal: #6af7ed;
+  --teal-deep: #339baa;
+  --teal-dim: #6850ab;
   --gold: #ffd24a;
   --white: #f4f0ff;
-  --muted: #9d8fc5;
+  --muted: #d2c6f9;
   --danger: #ff4f6d;
   /* rainbow ramp */
   --r-red: #ff4f6d;
