@@ -27,7 +27,7 @@ export function DashboardScreen({ player }: { player: Player }) {
       <ScreenHeader
         player={player}
         onBack={() => dispatch({ type: 'NAVIGATE', screen: 'title' })}
-        backLabel="Switch"
+        backLabel="Main Menu"
       />
 
       <div className={styles.weekRow}>
